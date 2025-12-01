@@ -14,7 +14,7 @@ const DEFAULTS = {
     path: 'src/inputs',
     fileExtension: 'txt',
     SESSION_COOKIE:
-        'session=53616c7465645f5f3a9276c6b97a36cd586508b52960c5a44da47d33a2bdbe4fb36f9396aec05309f8e377ffc5a6bdc302c9127a1eeee5bf38513ca119ae968b; ',
+        'session=53616c7465645f5fc49c76f4fb922890b344d200dfc836208b840de41d1063364f1960af3b254279f0fb023d3b058611c9ee58b71bfe1a2c0b574991298d1cad;',
 };
 
 export default class InputParser {
