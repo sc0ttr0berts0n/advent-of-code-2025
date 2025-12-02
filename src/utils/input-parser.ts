@@ -1,5 +1,6 @@
 import path from 'path';
 import fs from 'fs';
+import { FlatCache } from 'flat-cache';
 
 interface InputParserOptions {
     filename: string;
@@ -23,8 +24,12 @@ export default class InputParser {
     private _filename: string | null = null;
     private path: string;
     public file: string | null;
+    private _cache: FlatCache;
 
     constructor(opts?: Partial<InputParserOptions>) {
+        this._cache = new FlatCache({ cacheId: 'cache.json' });
+        this._cache.load();
+
         this._options = opts ?? {};
         this._filename = opts?.filename
             ? path.basename(opts.filename)
@@ -54,13 +59,13 @@ export default class InputParser {
         }
 
         if (opts?.url) {
-            const file = await InputParser._fetch(opts.url);
+            const file = await ip._fetch(opts.url);
             ip.file = file;
         }
 
         if (opts?.day) {
             const url = `https://adventofcode.com/2025/day/${opts.day}/input`;
-            const file = await InputParser._fetch(url);
+            const file = await ip._fetch(url);
             ip.file = file;
         }
 
@@ -89,7 +94,10 @@ export default class InputParser {
         return this.file;
     }
 
-    private static async _fetch(url: string) {
+    private async _fetch(url: string): Promise<string> {
+        const cached = this._cache.get<string | undefined>(url);
+        if (cached) return cached;
+
         const res = await fetch(url, {
             method: 'GET',
             headers: {
@@ -98,6 +106,11 @@ export default class InputParser {
         });
         if (res.status !== 200) throw Error(`Bad status: ${res.status}`);
 
-        return await res.text();
+        const text = await res.text();
+
+        this._cache.set(url, text);
+        this._cache.save();
+
+        return text;
     }
 }
