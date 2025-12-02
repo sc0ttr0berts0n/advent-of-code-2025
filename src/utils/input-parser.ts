@@ -50,7 +50,7 @@ export default class InputParser {
         // early out for test opt
         if (opts?.test) {
             ip.file = opts.test;
-            return ip;
+            return new InputParser({ filename: `${opts.test}` });
         }
 
         if (opts?.url) {
@@ -59,7 +59,7 @@ export default class InputParser {
         }
 
         if (opts?.day) {
-            const url = `https://adventofcode.com/2024/day/${opts.day}/input`;
+            const url = `https://adventofcode.com/2025/day/${opts.day}/input`;
             const file = await InputParser._fetch(url);
             ip.file = file;
         }
