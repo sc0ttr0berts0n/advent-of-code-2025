@@ -9,6 +9,7 @@ interface InputParserOptions {
     separator: string;
     path: string;
     test: string;
+    example: string;
 }
 
 const DEFAULTS = {
@@ -54,8 +55,11 @@ export default class InputParser {
 
         // early out for test opt
         if (opts?.test) {
-            ip.file = opts.test;
             return new InputParser({ filename: `${opts.test}` });
+        }
+
+        if (opts?.example) {
+            ip.file = opts?.example;
         }
 
         if (opts?.url) {
